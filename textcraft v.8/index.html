@@ -1,0 +1,178 @@
+<!DOCTYPE html><html><head><title>TextCraft</title><meta http-equiv="content-type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui=1"><meta charset="UTF-8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content=""><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon64.png"><link rel="apple-touch-icon" sizes="180x180" href="icon180.png"><link rel="icon" type="image/png" sizes="32x32" href="icon32.png"><link rel="icon" type="image/png" sizes="16x16" href="icon16.png"><style>html,body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  overflow:hidden;
+  font-family: Verdana;
+}
+.noselect {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+#canvaswrapper {
+  text-align: center ;
+}
+</style><style>@font-face { font-family: "BitCell" ; src: url("fonts/BitCell.ttf") format("truetype"); }</style><script>window.fonts = ["BitCell"]</script></head><body class="noselect custom-cursor" oncontextmenu="return false;"><div id="canvaswrapper"></div><script type="text/javascript">var resources = {"images":[{"file":"block.png","version":13,"size":158,"properties":{"frames":1,"fps":5}},{"file":"chat.png","version":12,"size":120,"properties":{"frames":4,"fps":3}},{"file":"icon.png","version":26,"size":225,"properties":{"frames":1,"fps":5}},{"file":"player.png","version":81,"size":291,"properties":{"frames":1,"fps":5}},{"file":"player_stick.png","version":3,"size":327,"properties":{"frames":1,"fps":5}},{"file":"pystota.png","version":2,"size":117,"properties":{"frames":1,"fps":5}},{"file":"stik.png","version":6,"size":250,"properties":{"frames":1,"fps":5}},{"file":"stone.png","version":5,"size":100,"properties":{"frames":1,"fps":5}},{"file":"wood.png","version":21,"size":197,"properties":{"frames":1,"fps":5}}],"assets":[],"maps":{"map":"{\"width\":16,\"height\":16,\"block_width\":16,\"block_height\":16,\"sprites\":[0,\"stone\",\"block:0,1\",\"block:1,1\",\"block:0,0\",\"block:1,0\",\"sprite4:0,0\"],\"data\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}","map2":"{\"width\":16,\"height\":16,\"block_width\":16,\"block_height\":16,\"sprites\":[0,\"stone\",\"block:1,1\",\"block:0,0\",\"block:1,0\",\"wood:0,0\"],\"data\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,3,4,4,4,2,2,2,2,2,2,2,1,1,1,1,1,0,5,0,5,3,4,4,4,4,4,2,2,1,1,1,1,0,5,0,5,0,0,0,0,0,0,3,4,2,1,1,1,0,5,5,5,0,0,0,0,0,0,0,0,3,1,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}"},"sounds":[{"file":"block_break.wav","version":1,"size":352300,"properties":{}},{"file":"new_song.wav","version":1,"size":417836,"properties":{}},{"file":"wow.wav","version":1,"size":352300,"properties":{}}],"music":[]};
+var graphics = "M1";
+
+</script><script type="text/javascript">var orientation = 'any' ;
+var aspect = 'free' ;
+var ms_libs = [] ;
+window.skip_service_worker = true;
+window.exported_project = true;
+window.ms_use_server = false ;
+</script><script src="compiler.js"></script><script src="parser.js"></script><script src="processor.js"></script><script src="program.js"></script><script src="routine.js"></script><script src="runner.js"></script><script src="token.js"></script><script src="tokenizer.js"></script><script src="transpiler.js"></script><script src="microengine.js"></script></body><script type="text/javascript">//
+//
+// The game is started with the code below.
+// Once you have received the "started" signal (see below),
+// you can do the following:
+// 1) Inject functions or objects into the global context of the microStudio engine, example:
+//
+//   window.player.setGlobal("special_callback",function(x) { console.info(x) }) ;
+//   // Your microScript code can now call the "special_callback" function
+//
+// 2) Call microScript global functions from your JavaScript code, example:
+//
+//   window.player.call("call_me_from_javascript",[10,1000]) ;
+//   // arguments to the function call are provided as an array
+//
+// 3) Run a microScript code snippet from your JavaScript code, example:
+//
+//   window.player.exec("player.position_x = 50",function(result) { console.log(result) ; }) ;
+//
+
+window.addEventListener("load",function() {
+  window.player = new Player(function(event) {
+    if (event.name == "started") {
+      // signal that the game is started
+    }
+    else if (event.name == "log") {
+      // console.info(event.data) ;
+    }
+  }) ;
+  document.body.focus() ;
+}) ;
+
+</script><script id="code" type="text/x-microscript">
+
+
+function()
+x = 0
+y = 0
+stoneX = 0
+stoneY = 0
+woodX = 0
+woodY = 0
+pystotaX = 0
+pystotaY = 0
+counter = 0
+playerX = 0
+playerY = 73
+isJump = false
+map = 3
+chatX = 0
+chatY = 170
+update = function()
+  screen.clear("blue")
+  screen.drawMap("map2", 0, 0, 420, 250)
+  audio.playSound("new_song", 1, 1, 0, true)
+
+  
+  while true
+    screen.drawSprite("player", playerX  playerY, 20, 20)
+    // === УПРАВЛЕНИЕ ИГРОКОМ (добавил сюда) ===
+    if keyboard.UP then
+      playerY = playerY + 1  // прыжок
+      
+    end
+    
+    if keyboard.D then  // вправо
+      playerX = playerX + 1
+      audio.playSound("wow", 1, 1, 0, false)
+    end
+    
+    if keyboard.A then  // влево
+      playerX = playerX - 1
+      audio.playSound("wow", 1, 1, 0, false)
+      
+    end
+    
+    if keyboard.DOWN then
+      playerY = playerY - 1
+      
+    end
+    
+    
+    // === РИСУЕМ ИГРОКА (на его позиции) ===
+   
+    
+    // === ТВОЙ ОРИГИНАЛЬНЫЙ КОД ===
+    // Блок (левый клик)
+    if mouse.left then
+      x = mouse.x
+      y = mouse.y
+      screen.drawSprite("block", x, y, 10, 10)
+    end
+    
+    // Камень (R + левый клик)
+    if keyboard.R and mouse.left then
+      stoneX = mouse.x
+      stoneY = mouse.y
+      screen.drawSprite("stone", stoneX, stoneY, 10, 10)
+    end
+    
+    // Дерево (E + левый клик)
+    if keyboard.E and mouse.left then
+      woodX = mouse.x
+      woodY = mouse.y
+      screen.drawSprite("wood", woodX, woodY, 10, 10)
+    end
+    
+    // Pystota (правый клик)
+    if mouse.right then
+      pystotaX = mouse.x
+      pystotaY = mouse.y
+      audio.playSound("block_break", 1, 1, 0 false)
+      screen.drawSprite("pystota", pystotaX, pystotaY, 10, 10)
+    end
+    if keyboard.F and mouse.left then
+      screen.drawText("вы в креативе в бета версии будет выживание", 0, 0, 20, 20)
+    end
+    
+    
+    
+    if playerX >= 420 and playerY >= 100 then
+      playerX = 0
+      playerY = 0
+      screen.drawSprite("player", playerX, playerY, 20, 20)
+      
+    end
+    
+    // Очистка
+    if keyboard.B then
+      screen.clear("blue")
+      audio.beep("n o o o")
+    end
+    
+    // Выход
+    if keyboard.Q then
+      break
+    end
+    if keyboard.Z and mouse.right then
+      screen.drawSprite("player_stick", playerX, playerY, 20, 20)
+    end
+    if keyboard.N and mouse.right then
+      screen.drawSprite("chat", chatX, chatY, 20, 20)
+    end
+    sleep(0.01)
+  end
+end
+
+end()
+
+
+</script></html>
